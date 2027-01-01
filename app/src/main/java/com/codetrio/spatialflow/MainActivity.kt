@@ -318,54 +318,10 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+            // Telegram join popup & random support bottom sheet removed for NIVO
             var showTelegramDialog by remember { mutableStateOf(false) }
             var showSupportBottomSheet by remember { mutableStateOf(false) }
             val isSupporter by prefs.observeKey("is_supporter", false)
-            val supportDateFormat = remember { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US) }
-
-            LaunchedEffect(hasSeenOnboarding) {
-                if (hasSeenOnboarding) {
-                    val promptToday = withContext(Dispatchers.IO) {
-                        val tgPrefs = getSharedPreferences("telegram_prefs", MODE_PRIVATE)
-                        val hasShownDialog = tgPrefs.getBoolean("has_shown_join_dialog", false)
-                        if (!hasShownDialog) {
-                            "telegram"
-                        } else {
-                            // At most 2x per day at random times (with >= 4h gap between prompts)
-                            val todayStr = supportDateFormat.format(java.util.Date())
-                            val lastPromptDate = prefs.getString("last_support_sheet_date", "")
-                            val countToday = if (lastPromptDate == todayStr) {
-                                prefs.getInt("support_sheet_count_today", 1)
-                            } else {
-                                0
-                            }
-                            val lastShownMs = prefs.getLong("last_support_sheet_time_ms", 0L)
-                            val minGapMs = 4 * 60 * 60 * 1000L
-                            val canShowAgainToday = lastPromptDate != todayStr ||
-                                (System.currentTimeMillis() - lastShownMs >= minGapMs)
-                            if (countToday < 2 && canShowAgainToday && kotlin.random.Random.nextFloat() < 0.35f) {
-                                "$todayStr:${countToday + 1}"
-                            } else {
-                                null
-                            }
-                        }
-                    }
-                    if (promptToday == "telegram") {
-                        showTelegramDialog = true
-                    } else if (promptToday != null) {
-                        kotlinx.coroutines.delay(2500)
-                        val parts = promptToday.split(":")
-                        val dateStr = parts.getOrNull(0).orEmpty()
-                        val newCount = parts.getOrNull(1)?.toIntOrNull() ?: 1
-                        prefs.edit {
-                            putString("last_support_sheet_date", dateStr)
-                            putInt("support_sheet_count_today", newCount)
-                            putLong("last_support_sheet_time_ms", System.currentTimeMillis())
-                        }
-                        showSupportBottomSheet = true
-                    }
-                }
-            }
 
             val forceHighRefreshRate by prefs.observeKey("force_high_refresh_rate", true)
             val supportedHighestFps = com.codetrio.spatialflow.util.rememberSupportedHighestFps()
@@ -395,7 +351,7 @@ class MainActivity : AppCompatActivity() {
                             tgPrefs.edit().putBoolean("has_shown_join_dialog", true).apply()
                             showTelegramDialog = false
                             try {
-                                com.codetrio.spatialflow.util.TelegramHelper.openTelegram(this@MainActivity, domain = "SpatialFlow")
+                                com.codetrio.spatialflow.util.TelegramHelper.openTelegram(this@MainActivity, domain = "NIVO")
                             } catch (e: Exception) {
                                 com.codetrio.spatialflow.ui.SnackbarController.showMessage("Could not open Telegram")
                             }
@@ -413,7 +369,7 @@ class MainActivity : AppCompatActivity() {
                                     .putBoolean("awaiting_supporter_reward", true)
                                     .putLong("supporter_reward_launch_time", System.currentTimeMillis())
                                     .apply()
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://supportspatialflow.vercel.app/"))
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/utkpjpt/NIVO"))
                                 this@MainActivity.startActivity(intent)
                             } catch (_: Exception) {
                                 com.codetrio.spatialflow.ui.SnackbarController.showMessage("Could not open browser")
@@ -441,8 +397,8 @@ class MainActivity : AppCompatActivity() {
                 val hideNavLabels by prefs.observeKey("hide_nav_labels", false)
                 val allInOneLiquidGlass by prefs.observeKey("all_in_one_liquid_glass", false)
                 val isBlurEnabled by prefs.observeKey("navigation_blur", true)
-                val navBarBlurOption by prefs.observeKey("nav_bar_blur_option", "blur")
-                val miniPlayerTheme by prefs.observeKey("mini_player_theme", "blur")
+                val navBarBlurOption by prefs.observeKey("nav_bar_blur_option", "solid")
+                val miniPlayerTheme by prefs.observeKey("mini_player_theme", "solid")
                 val slideNavOnScroll by prefs.observeKey("slide_nav_on_scroll", true)
                 val navStyle by prefs.observeKey("nav_style", "docked")
 
@@ -1298,7 +1254,7 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                val client = GitHubReleaseClient("MythicalSHUB", "SpatialFlow")
+                val client = GitHubReleaseClient("utkpjpt", "NIVO")
                 val release = client.latestRelease ?: return@launch
                 getSharedPreferences(UpdateManager.PREFS_NAME, MODE_PRIVATE)
                     .edit { putLong("last_update_check", System.currentTimeMillis()) }

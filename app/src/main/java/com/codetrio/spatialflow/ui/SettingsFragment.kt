@@ -1380,9 +1380,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch(Dispatchers.IO) {
             val candidateDirs = listOf(
                 File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "SpatialFlow/Backups"),
-                File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "SpatialFlow"),
+                File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "NIVO"),
                 File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "SpatialFlow/Backups"),
-                File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "SpatialFlow"),
+                File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "NIVO"),
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
             )
@@ -2842,23 +2842,7 @@ private fun SettingsMainScreen(navController: androidx.navigation.NavController)
             )
         }
 
-        item(key = "supporter_banner", contentType = "supporter_banner") {
-            SupporterBannerSection()
-            Spacer(modifier = Modifier.height(12.dp))
-        }
-
-        item(key = "muzo_profile_hero", contentType = "profile_hero") {
-            MuzoProfileHeroSection(
-                onOpenProfile = {
-                    val loggedIn = com.codetrio.spatialflow.data.muzocloud.MuzoCloudClient.isLoggedIn.value
-                    navController.navigate(
-                        if (loggedIn) SettingsRoute.MuzoCloudAccount.route else SettingsRoute.MuzoSignIn.route
-                    )
-                },
-                onOpenFriends = { navController.navigate(SettingsRoute.MuzoSocial.route) }
-            )
-            Spacer(modifier = Modifier.height(20.dp))
-        }
+        // Supporter banner & Sign in with Muzo card removed for NIVO
 
         itemsIndexed(
             items = SETTINGS_MAIN_CATEGORIES,
@@ -2936,7 +2920,7 @@ private fun SupporterBannerSection() {
                         putBoolean(KEY_AWAITING_SUPPORTER_REWARD, true)
                         putLong(KEY_SUPPORTER_REWARD_LAUNCH_TIME, System.currentTimeMillis())
                     }
-                    val intent = Intent(Intent.ACTION_VIEW, "https://supportspatialflow.vercel.app/".toUri())
+                    val intent = Intent(Intent.ACTION_VIEW, "https://github.com/utkpjpt/NIVO".toUri())
                     context.startActivity(intent)
                 } catch (_: Exception) {
                     android.widget.Toast.makeText(context, "Could not open browser", android.widget.Toast.LENGTH_SHORT).show()
@@ -3472,7 +3456,7 @@ private fun AppLogoSection(isLandscape: Boolean) {
             letterSpacing = 0.sp
         )
         Text(
-            text = "© 2026 Shubham Karande",
+            text = "© 2026 ZIOLEX VT",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp)
@@ -3538,7 +3522,7 @@ private fun FeedbackScreen(navController: androidx.navigation.NavController) {
                                     "UTF-8"
                                 )
                                 val url =
-                                    "https://github.com/MythicalSHUB/SpatialFlow/issues/new?title=$title&body=$body"
+                                    "https://github.com/utkpjpt/NIVO/issues/new?title=$title&body=$body"
                                 runCatching {
                                     context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                                 }.onFailure {
@@ -3600,7 +3584,7 @@ private fun FeedbackScreen(navController: androidx.navigation.NavController) {
                                         context.startActivity(
                                             Intent(
                                                 Intent.ACTION_VIEW,
-                                                Uri.parse("https://t.me/SpatialFlow")
+                                                Uri.parse("https://github.com/utkpjpt/NIVO")
                                             )
                                         )
                                     }
@@ -3637,7 +3621,7 @@ private fun FeedbackScreen(navController: androidx.navigation.NavController) {
                                     "UTF-8"
                                 )
                                 val url =
-                                    "https://github.com/MythicalSHUB/SpatialFlow/issues/new?title=$title&body=$body"
+                                    "https://github.com/utkpjpt/NIVO/issues/new?title=$title&body=$body"
                                 runCatching {
                                     context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                                 }.onFailure {
@@ -3675,7 +3659,7 @@ private fun FeedbackScreen(navController: androidx.navigation.NavController) {
                                         context.startActivity(
                                             Intent(
                                                 Intent.ACTION_VIEW,
-                                                Uri.parse("https://t.me/SpatialFlow")
+                                                Uri.parse("https://github.com/utkpjpt/NIVO")
                                             )
                                         )
                                     }

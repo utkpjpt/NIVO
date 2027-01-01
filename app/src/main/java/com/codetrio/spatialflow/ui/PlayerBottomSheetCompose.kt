@@ -710,7 +710,7 @@ fun PlayerBottomSheetCompose(
         val allInOneLiquidGlass by prefs.observeKey("all_in_one_liquid_glass", false)
         val lgSettings = rememberLiquidGlassSettings()
         val isBlurEnabled by prefs.observeKey("navigation_blur", true)
-        val miniPlayerTheme by prefs.observeKey("mini_player_theme", "blur")
+        val miniPlayerTheme by prefs.observeKey("mini_player_theme", "solid")
         val isMiniPlayerLiquid = (allInOneLiquidGlass || miniPlayerTheme == "liquid") && appBackdrop != null
         val isMiniPlayerFrosted = !isMiniPlayerLiquid && isBlurEnabled && (miniPlayerTheme == "blur" || miniPlayerTheme == "frosted") && appHazeState != null
         val isMiniPlayerGlass = isMiniPlayerLiquid || isMiniPlayerFrosted
@@ -1625,101 +1625,43 @@ internal fun MiniPlayerContentInternal(
         val outerTrailShape = remember { RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp, topEnd = 25.dp, bottomEnd = 25.dp) }
         val outerTrailPressed = remember { RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp, topEnd = 25.dp, bottomEnd = 25.dp) }
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            val prevInteraction = remember { MutableInteractionSource() }
-            ToggleButton(
-                checked = false,
-                onCheckedChange = { viewModel.playPreviousSong() },
-                interactionSource = prevInteraction,
-                shapes = ToggleButtonShapes(
-                    shape = outerLeadShape,
-                    pressedShape = outerLeadPressed,
-                    checkedShape = outerLeadShape
-                ),
-                colors = ToggleButtonDefaults.toggleButtonColors(
-                    containerColor = contentColor.copy(alpha = 0.14f),
-                    contentColor = contentColor
-                ),
-                contentPadding = PaddingValues(0.dp),
-                modifier = Modifier
-                    .width(42.dp)
-                    .height(50.dp)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_skip_previous),
-                    contentDescription = "Previous",
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-
-            val playInteraction = remember { MutableInteractionSource() }
-            ToggleButton(
-                checked = isPlaying,
-                onCheckedChange = {
-                    when {
-                        hasPlaybackError -> viewModel.retryPlayback()
-                        isPlaying -> viewModel.pauseAudio()
-                        else -> viewModel.playAudio()
-                    }
-                },
-                interactionSource = playInteraction,
-                shapes = ToggleButtonShapes(
-                    shape = midShape,
-                    pressedShape = midActiveShape,
-                    checkedShape = midActiveShape
-                ),
-                colors = ToggleButtonDefaults.toggleButtonColors(
-                    containerColor = playBgColor,
-                    contentColor = contentColor,
-                    checkedContainerColor = playBgColor,
-                    checkedContentColor = contentColor
-                ),
-                contentPadding = PaddingValues(0.dp),
-                modifier = Modifier
-                    .width(46.dp)
-                    .height(50.dp)
-            ) {
-                if (hasPlaybackError) {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "Retry playback",
-                        modifier = Modifier.size(22.dp)
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play),
-                        contentDescription = "Play/Pause",
-                        modifier = Modifier.size(20.dp)
-                    )
+        // Simplified MiniPlayer: ONLY Play/Pause button (Previous & Next removed for clean minimal UI)
+        val playInteraction = remember { MutableInteractionSource() }
+        ToggleButton(
+            checked = isPlaying,
+            onCheckedChange = {
+                when {
+                    hasPlaybackError -> viewModel.retryPlayback()
+                    isPlaying -> viewModel.pauseAudio()
+                    else -> viewModel.playAudio()
                 }
-            }
-
-            val nextInteraction = remember { MutableInteractionSource() }
-            ToggleButton(
-                checked = false,
-                onCheckedChange = { viewModel.playNextSong(force = true, fromUser = true) },
-                interactionSource = nextInteraction,
-                shapes = ToggleButtonShapes(
-                    shape = outerTrailShape,
-                    pressedShape = outerTrailPressed,
-                    checkedShape = outerTrailShape
-                ),
-                colors = ToggleButtonDefaults.toggleButtonColors(
-                    containerColor = contentColor.copy(alpha = 0.14f),
-                    contentColor = contentColor
-                ),
-                contentPadding = PaddingValues(0.dp),
-                modifier = Modifier
-                    .width(42.dp)
-                    .height(50.dp)
-            ) {
+            },
+            interactionSource = playInteraction,
+            shapes = ToggleButtonShapes(
+                shape = CircleShape,
+                pressedShape = RoundedCornerShape(16.dp),
+                checkedShape = CircleShape
+            ),
+            colors = ToggleButtonDefaults.toggleButtonColors(
+                containerColor = playBgColor,
+                contentColor = contentColor,
+                checkedContainerColor = playBgColor,
+                checkedContentColor = contentColor
+            ),
+            contentPadding = PaddingValues(0.dp),
+            modifier = Modifier.size(48.dp)
+        ) {
+            if (hasPlaybackError) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_skip_next),
-                    contentDescription = "Next",
-                    modifier = Modifier.size(20.dp)
+                    imageVector = Icons.Rounded.Refresh,
+                    contentDescription = "Retry playback",
+                    modifier = Modifier.size(22.dp)
+                )
+            } else {
+                Icon(
+                    painter = painterResource(if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play),
+                    contentDescription = "Play/Pause",
+                    modifier = Modifier.size(22.dp)
                 )
             }
         }

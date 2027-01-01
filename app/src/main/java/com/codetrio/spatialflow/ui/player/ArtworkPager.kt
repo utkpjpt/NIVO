@@ -81,8 +81,8 @@ fun ArtworkPager(
     val prefs = remember(context) { context.getSharedPreferences("AppSettings", Context.MODE_PRIVATE) }
     val isSwipeToSkipEnabled by prefs.observeKey("swipe_to_skip", true)
     val showAnimatedArtPref by prefs.observeKey("show_animated_art", true)
-    val artworkDisplayStyle by prefs.observeKey("artwork_display_style", "always_immersive")
-    val artworkTransition by prefs.observeKey("artwork_transition", "shuffle")
+    val artworkDisplayStyle by prefs.observeKey("artwork_display_style", "always_artwork")
+    val artworkTransition by prefs.observeKey("artwork_transition", "shatter")
 
     val latestCurrentSongIndex by rememberUpdatedState(currentSongIndex)
     val latestSongList by rememberUpdatedState(songList)
@@ -191,8 +191,21 @@ fun ArtworkPager(
             },
         contentAlignment = Alignment.Center
     ) {
-        when (artworkTransition) {
-            "flip" -> {
+        val isFullScreenArt = artworkDisplayStyle == "always_immersive"
+        when {
+            !isFullScreenArt && (artworkTransition == "shatter" || artworkTransition == "shuffle") -> {
+                ShatterArtworkTransition(
+                    currentSong = currentSong,
+                    context = context,
+                    modifier = Modifier.fillMaxSize(),
+                    showAnimatedArt = false,
+                    allowCanvas = false,
+                    activeCanvasArtwork = null,
+                    onSwipeNext = onSwipeNextAction,
+                    onSwipePrevious = onSwipePrevAction
+                )
+            }
+            artworkTransition == "flip" -> {
                 FlipArtworkTransition(
                     currentSong = currentSong,
                     context = context,
@@ -204,7 +217,7 @@ fun ArtworkPager(
                     onSwipePrevious = onSwipePrevAction
                 )
             }
-            "push" -> {
+            artworkTransition == "push" -> {
                 PushArtworkTransition(
                     currentSong = currentSong,
                     context = context,
@@ -216,7 +229,7 @@ fun ArtworkPager(
                     onSwipePrevious = onSwipePrevAction
                 )
             }
-            "crossfade" -> {
+            artworkTransition == "crossfade" -> {
                 CrossfadeArtworkTransition(
                     currentSong = currentSong,
                     context = context,
@@ -228,7 +241,7 @@ fun ArtworkPager(
                     onSwipePrevious = onSwipePrevAction
                 )
             }
-            "slide" -> {
+            artworkTransition == "slide" -> {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center

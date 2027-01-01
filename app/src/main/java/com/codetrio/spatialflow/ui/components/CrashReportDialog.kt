@@ -495,7 +495,7 @@ fun CrashReportBottomSheet(
                             |```
                         """.trimMargin()
 
-                        val githubUrl = "https://github.com/MythicalSHUB/SpatialFlow/issues/new" +
+                        val githubUrl = "https://github.com/utkpjpt/NIVO/issues/new" +
                                 "?title=" + Uri.encode("App Crash Report: ${parsed.exceptionType}") +
                                 "&body=" + Uri.encode(issueBody)
 
@@ -556,7 +556,7 @@ fun CrashReportBottomSheet(
                                 TelegramHelper.openTelegram(context = context, message = telegramMsg)
                             } catch (e: Exception) {
                                 copyCrashLog()
-                                TelegramHelper.openTelegram(context = context, domain = "SpatialFlow")
+                                TelegramHelper.openTelegram(context = context, domain = "NIVO")
                             }
                             onReport()
                         },

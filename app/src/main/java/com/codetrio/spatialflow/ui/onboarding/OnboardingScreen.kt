@@ -119,7 +119,7 @@ import kotlinx.coroutines.launch
     ) {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
-        val pagerState = rememberPagerState(pageCount = { 10 })
+        val pagerState = rememberPagerState(pageCount = { 9 })
         val prefs = remember { context.getSharedPreferences("AppSettings", Context.MODE_PRIVATE) }
         val vibrator = remember { context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator }
         val hasHaptics = remember { vibrator?.hasVibrator() == true }
@@ -160,8 +160,8 @@ import kotlinx.coroutines.launch
         var themeMode by rememberSaveable { mutableStateOf(prefs.getString("theme_mode", "system") ?: "system") }
         var hideNavLabels by rememberSaveable { mutableStateOf(prefs.getBoolean("hide_nav_labels", false)) }
         var navStyle by rememberSaveable { mutableStateOf(prefs.getString("nav_style", "docked") ?: "docked") }
-        var navBarTheme by rememberSaveable { mutableStateOf(prefs.getString("nav_bar_blur_option", "blur") ?: "blur") }
-        var miniPlayerTheme by rememberSaveable { mutableStateOf(prefs.getString("mini_player_theme", "blur") ?: "blur") }
+        var navBarTheme by rememberSaveable { mutableStateOf(prefs.getString("nav_bar_blur_option", "solid") ?: "solid") }
+        var miniPlayerTheme by rememberSaveable { mutableStateOf(prefs.getString("mini_player_theme", "solid") ?: "solid") }
         var selectedGenres by rememberSaveable { mutableStateOf(prefs.getStringSet("preferred_genres", emptySet()) ?: emptySet()) }
     
         val audioPermission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
@@ -1584,7 +1584,7 @@ import kotlinx.coroutines.launch
                     title = "GitHub",
                     description = "Star SpatialFlow repo and follow releases.",
                     iconRes = R.drawable.ic_github,
-                    url = "https://github.com/MythicalSHUB/SpatialFlow",
+                    url = "https://github.com/utkpjpt/NIVO",
                     brandColor = Color(0xFFA855F7),
                     containerColor = Color(0xFFA855F7).copy(alpha = 0.12f)
                 ),
@@ -1592,7 +1592,7 @@ import kotlinx.coroutines.launch
                     title = "Telegram",
                     description = "Join our Telegram channel and community.",
                     iconRes = R.drawable.ic_telegram,
-                    url = "https://t.me/SpatialFlow",
+                    url = "https://github.com/utkpjpt/NIVO",
                     brandColor = Color(0xFF24A1DE),
                     containerColor = Color(0xFF24A1DE).copy(alpha = 0.12f)
                 ),
@@ -1600,7 +1600,7 @@ import kotlinx.coroutines.launch
                     title = "Ko-Fi",
                     description = "Support SpatialFlow development on Ko-Fi.",
                     iconRes = R.drawable.ic_kofi,
-                    url = "https://ko-fi.com/mythicalshub",
+                    url = "https://github.com/utkpjpt/NIVO",
                     brandColor = Color(0xFFFF5E5B),
                     containerColor = Color(0xFFFF5E5B).copy(alpha = 0.12f)
                 ),
@@ -1608,7 +1608,7 @@ import kotlinx.coroutines.launch
                     title = "Instagram",
                     description = "Follow development & updates on Instagram.",
                     iconRes = R.drawable.ic_instagram,
-                    url = "https://instagram.com/mythicalshub",
+                    url = "https://github.com/utkpjpt",
                     brandColor = Color(0xFFE4405F),
                     containerColor = Color(0xFFE4405F).copy(alpha = 0.12f)
                 ),
@@ -1626,7 +1626,7 @@ import kotlinx.coroutines.launch
         ImmersivePageLayout(
             pageOffsetProvider = pageOffsetProvider,
             drawableRes = null,
-            imageUrl = "https://github.com/MythicalSHUB.png"
+            imageUrl = "https://github.com/utkpjpt.png"
         ) {
             Column(
                 modifier = Modifier
