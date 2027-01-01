@@ -763,6 +763,7 @@ class MuzoCloudViewModel(application: Application) : AndroidViewModel(applicatio
                 _worldChatReplyingTo.value = null
                 _worldChatNoticeBanner.value = "World Chat was cleared to stay within memory limits."
             }
+            else -> Unit
         }
     }
 
@@ -973,6 +974,7 @@ class MuzoCloudViewModel(application: Application) : AndroidViewModel(applicatio
                 }
             }
             is RealtimeChatEvent.ChatSeen -> Unit
+            else -> Unit
         }
     }
 

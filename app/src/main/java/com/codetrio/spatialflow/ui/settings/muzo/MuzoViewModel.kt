@@ -184,7 +184,7 @@ class MuzoViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val res = MuzoApiClient.checkPromoCode(code)
             res.onSuccess { onResult(it) }
-                .onFailure { onResult(MuzoPromoCheckResult(valid = false, code = code, message = it.message)) }
+                .onFailure { onResult(MuzoPromoCheckResult(valid = false, code = code, message = it.message ?: "")) }
         }
     }
 
